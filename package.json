@@ -1,0 +1,21 @@
+{
+  "name": "@grafts/volume-backups",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "graft build",
+    "pack": "graft pack",
+    "dev": "graft dev"
+  },
+  "dependencies": {
+    "@orchardlabs/graft-sdk": "^1.0.0",
+    "@orchardlabs/graft-ui": "^1.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "reflect-metadata": "^0.2.1",
+    "rxjs": "^7.8.1",
+    "svelte": "^5.0.0"
+  }
+}

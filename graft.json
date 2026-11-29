@@ -1,0 +1,88 @@
+{
+  "$schema": "https://orchard.my/schemas/graft.json",
+  "id": "volume-backups",
+  "name": "Volume Backups",
+  "version": "0.2.2",
+  "publisher": "siemvk",
+  "description": "Back up and restore app PVC volumes to Backblaze B2 / S3 with schedules and a dashboard overview.",
+  "engines": {
+    "platform": ">=2.67.0 <3",
+    "sdk": "^1.0.0"
+  },
+  "capabilities": [
+    "db",
+    "kube.read",
+    "settings"
+  ],
+  "database": {
+    "coreReads": {
+      "projects": ["id", "organization_id", "name", "slug", "namespace"],
+      "deployments": ["id", "project_id", "name", "display_name", "namespace", "status"],
+      "deployment_volumes": ["id", "deployment_id", "name", "type", "mount_path", "pvc_name", "storage_size", "observed_capacity", "phase"]
+    }
+  },
+  "settings": [
+    {
+      "id": "storage",
+      "title": "Volume Backup Storage (Backblaze B2 / S3)",
+      "description": "S3-compatible bucket for app volume archives. Automatically inherits Orchard's BACKUP_R2_* env vars when left empty.",
+      "fields": [
+        {
+          "key": "endpoint",
+          "type": "string",
+          "label": "S3 Endpoint URL",
+          "env": "BACKUP_R2_ENDPOINT",
+          "help": "e.g. https://s3.eu-central-003.backblazeb2.com"
+        },
+        {
+          "key": "bucket",
+          "type": "string",
+          "label": "Bucket Name",
+          "env": "BACKUP_R2_BUCKET"
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "label": "Region",
+          "env": "BACKUP_R2_REGION",
+          "default": "auto"
+        },
+        {
+          "key": "accessKeyId",
+          "type": "string",
+          "label": "Access Key ID",
+          "env": "BACKUP_R2_ACCESS_KEY_ID"
+        },
+        {
+          "key": "secretAccessKey",
+          "type": "secret",
+          "label": "Secret Access Key",
+          "env": "BACKUP_R2_SECRET_ACCESS_KEY"
+        },
+        {
+          "key": "prefix",
+          "type": "string",
+          "label": "Key Prefix",
+          "default": "volume-backups"
+        },
+        {
+          "key": "quotaGb",
+          "type": "number",
+          "label": "Storage Quota (GB)",
+          "default": 10,
+          "help": "Used for the storage usage meter (Backblaze B2 free tier = 10 GB)."
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "screens": [
+      {
+        "id": "overview",
+        "path": "/volume-backups",
+        "layout": "shell",
+        "title": "Volume Backups"
+      }
+    ]
+  }
+}
